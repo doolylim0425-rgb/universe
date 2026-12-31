@@ -33,13 +33,13 @@ a.planet:active{transform:scale(.97);background:#ffffff24}a.planet:hover{backgro
 <nav>
 <a class="planet" href="/mango1/" style="--c:var(--leaf)"><span class="ball"></span><span><b>망고 코드</b><small>말로 설명하면 게임이 돼요</small></span></a>
 <a class="planet" href="/chat/" style="--c:var(--berry)"><span class="ball"></span><span><b>망고 채팅</b><small>궁금한 걸 AI에게 물어봐요</small></span></a>
-<div class="planet soon" style="--c:var(--mist)"><span class="ball"></span><span><b>망고 image</b><small>그림 만들기는 곧 열려요</small></span></div>
+<a class="planet" href="/image/" style="--c:var(--mist)"><span class="ball"></span><span><b>망고 image</b><small>적은 대로 그림을 그려요</small></span></a>
 </nav><button id="out">로그아웃</button></main><script>
 (()=>{
  const gate=document.getElementById('gate'),box=gate.firstElementChild,main=document.querySelector('main');
  const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
  const lock=on=>{gate.hidden=!on;main.inert=on};
- const enter=()=>{const n=new URLSearchParams(location.search).get('next');if(n==='/mango1/'||n==='/chat/')location.replace(n);else lock(false)};
+ const enter=()=>{const n=new URLSearchParams(location.search).get('next');if(n==='/mango1/'||n==='/chat/'||n==='/image/')location.replace(n);else lock(false)};
  const slides=[['🎮','망고 코드','말로 설명하면 게임을 만들어 줘요.'],['💬','망고 채팅','궁금한 걸 AI에게 물어봐요.'],['🪐','한 번만 가입','가입 한 번으로 모든 망고 서비스를 써요.']];
  function onboard(i){const[a,b,c]=slides[i];box.innerHTML=`<div class="big">${a}</div><h2>${b}</h2><p>${c}</p><p>${slides.map((_,n)=>n==i?'●':'○').join(' ')}</p><button class="go">${i<2?'다음':'시작하기'}</button>`;
   box.querySelector('.go').onclick=()=>{if(i<2)return onboard(i+1);set('onboarded',1);auth()}}
