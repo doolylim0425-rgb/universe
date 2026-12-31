@@ -1,16 +1,33 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#10130f">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1b1440">
 <title>망고 유니버스</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;background:#10130f;color:#f5f6f2;font-family:system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:460px;margin:auto;padding:32px 20px;display:grid;gap:14px}
-h1{text-align:center;margin:0}p{margin:0;color:#aab2a5;text-align:center}
-.card{display:flex;gap:16px;align-items:center;padding:20px;border-radius:20px;background:#1b2218;border:1px solid #fff2;color:inherit;text-decoration:none}
-.card b{display:block;font-size:19px}.card small{color:#aab2a5}.icon{font-size:40px}.soon{opacity:.45}
+:root{--sky:#1b1440;--deep:#0f0b29;--mango:#ffb52e;--leaf:#6fdc97;--berry:#ff7a8a;--cream:#fff4df;--mist:#b9b0e0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:'Gowun Dodum',system-ui,sans-serif;background:radial-gradient(120% 60% at 50% 18%,#43297a,var(--sky) 55%,var(--deep)) fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent 100%),radial-gradient(1px 1px at 90px 120px,#fff,transparent 100%),radial-gradient(1px 1px at 150px 60px,#ffe7b0,transparent 100%);background-size:170px 170px}
+main{position:relative;max-width:440px;margin:auto;padding:16px 22px 40px}
+.space{position:relative;height:250px;display:grid;place-items:center}
+.sun{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;font-size:62px;background:radial-gradient(circle at 35% 30%,#ffe08a,var(--mango) 55%,#ff7b39);box-shadow:0 0 60px #ffb52e88}
+.orbit{position:absolute;border:1px solid #ffffff2b;border-radius:50%;animation:spin 18s linear infinite}
+.orbit::after{content:'';position:absolute;top:-7px;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--c)}
+.o1{width:160px;height:160px;--c:var(--leaf)}.o2{width:204px;height:204px;--c:var(--berry);animation-duration:27s;animation-direction:reverse}.o3{width:246px;height:246px;--c:var(--mist);animation-duration:40s}
+@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.orbit{animation:none}}
+h1{font:400 44px/1.1 'Jua',system-ui,sans-serif;text-align:center;margin:8px 0 6px}
+.lead{text-align:center;color:var(--mist);margin:0 0 30px}
+nav{display:grid;gap:12px}
+.planet{display:grid;grid-template-columns:58px 1fr;gap:16px;align-items:center;padding:14px 18px 14px 14px;border-radius:44px;background:#ffffff12;color:inherit;text-decoration:none;transition:transform .12s,background .12s}
+.ball{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff9,transparent 28%),var(--c);box-shadow:inset -8px -8px 14px #0004}
+.planet b{display:block;font:400 22px 'Jua',system-ui,sans-serif}.planet small{font-size:14px;color:var(--mist)}
+a.planet:active{transform:scale(.97);background:#ffffff24}a.planet:hover{background:#ffffff1f}a.planet:focus-visible{outline:3px solid var(--mango);outline-offset:3px}
+.soon{background:none;border:1px dashed #ffffff3d}.soon .ball{opacity:.45}
 </style></head><body><main>
-<h1>🥭 망고 유니버스</h1><p>무엇을 해 볼까요?</p>
-<a class="card" href="https://doolylim0425-rgb.github.io/mango1/"><span class="icon">🎮</span><span><b>망고 코드</b><small>말하면 게임을 만들어 줘요</small></span></a>
-<div class="card soon"><span class="icon">🎨</span><span><b>망고 image</b><small>그림 만들기 · 준비 중</small></span></div>
-<a class="card" href="/chat/"><span class="icon">💬</span><span><b>망고 채팅</b><small>AI와 대화해요</small></span></a>
-</main></body></html>
+<div class="space" aria-hidden="true"><i class="orbit o1"></i><i class="orbit o2"></i><i class="orbit o3"></i><div class="sun">🥭</div></div>
+<h1>망고 유니버스</h1><p class="lead">가고 싶은 행성을 골라 주세요</p>
+<nav>
+<a class="planet" href="/mango1/" style="--c:var(--leaf)"><span class="ball"></span><span><b>망고 코드</b><small>말로 설명하면 게임이 돼요</small></span></a>
+<a class="planet" href="/chat/" style="--c:var(--berry)"><span class="ball"></span><span><b>망고 채팅</b><small>궁금한 걸 AI에게 물어봐요</small></span></a>
+<div class="planet soon" style="--c:var(--mist)"><span class="ball"></span><span><b>망고 image</b><small>그림 만들기는 곧 열려요</small></span></div>
+</nav></main></body></html>
