@@ -23,11 +23,44 @@ nav{display:grid;gap:12px}
 .planet b{display:block;font:400 22px 'Jua',system-ui,sans-serif}.planet small{font-size:14px;color:var(--mist)}
 a.planet:active{transform:scale(.97);background:#ffffff24}a.planet:hover{background:#ffffff1f}a.planet:focus-visible{outline:3px solid var(--mango);outline-offset:3px}
 .soon{background:none;border:1px dashed #ffffff3d}.soon .ball{opacity:.45}
-</style></head><body><main>
+#gate{position:fixed;inset:0;z-index:5;display:grid;overflow:auto;padding:24px;text-align:center;background:radial-gradient(120% 70% at 50% 20%,#43297a,var(--sky) 55%,var(--deep))}
+#gate[hidden]{display:none}#gate>div{margin:auto;width:min(100%,340px);display:grid;gap:12px}#gate .big{font-size:72px}#gate h2{font:400 30px 'Jua',system-ui,sans-serif;margin:0}#gate p{margin:0;color:var(--mist);line-height:1.6}
+#gate input,#gate button,#out{font:inherit;font-size:16px;color:var(--cream);background:#ffffff14;border:1px solid #ffffff2e;border-radius:28px;padding:13px 18px}#gate button.go{background:var(--mango);color:#2a1a00;border:0;font-family:'Jua',system-ui,sans-serif;font-size:19px}#out{display:block;margin:22px auto 0;font-size:14px}
+</style></head><body><div id="gate"><div><div class="big">🥭</div><h2>망고 유니버스</h2></div></div>
+<main>
 <div class="space" aria-hidden="true"><i class="orbit o1"></i><i class="orbit o2"></i><i class="orbit o3"></i><div class="sun">🥭</div></div>
 <h1>망고 유니버스</h1><p class="lead">가고 싶은 행성을 골라 주세요</p>
 <nav>
 <a class="planet" href="/mango1/" style="--c:var(--leaf)"><span class="ball"></span><span><b>망고 코드</b><small>말로 설명하면 게임이 돼요</small></span></a>
 <a class="planet" href="/chat/" style="--c:var(--berry)"><span class="ball"></span><span><b>망고 채팅</b><small>궁금한 걸 AI에게 물어봐요</small></span></a>
 <div class="planet soon" style="--c:var(--mist)"><span class="ball"></span><span><b>망고 image</b><small>그림 만들기는 곧 열려요</small></span></div>
-</nav></main></body></html>
+</nav><button id="out">로그아웃</button></main><script>
+(()=>{
+ const gate=document.getElementById('gate'),box=gate.firstElementChild,main=document.querySelector('main');
+ const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+ const lock=on=>{gate.hidden=!on;main.inert=on};
+ const enter=()=>{const n=new URLSearchParams(location.search).get('next');if(n==='/mango1/'||n==='/chat/')location.replace(n);else lock(false)};
+ const slides=[['🎮','망고 코드','말로 설명하면 게임을 만들어 줘요.'],['💬','망고 채팅','궁금한 걸 AI에게 물어봐요.'],['🪐','한 번만 가입','가입 한 번으로 모든 망고 서비스를 써요.']];
+ function onboard(i){const[a,b,c]=slides[i];box.innerHTML=`<div class="big">${a}</div><h2>${b}</h2><p>${c}</p><p>${slides.map((_,n)=>n==i?'●':'○').join(' ')}</p><button class="go">${i<2?'다음':'시작하기'}</button>`;
+  box.querySelector('.go').onclick=()=>{if(i<2)return onboard(i+1);set('onboarded',1);auth()}}
+ const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+ async function hash(pw,salt){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(pw),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode(salt),iterations:100000},k,256))}
+ function auth(){
+  const user=get('account'),join=!user;
+  box.innerHTML=`<div class="big">🥭</div><h2>${join?'회원가입':'로그인'}</h2><input id="uid" placeholder="아이디" autocapitalize="off" autocomplete="username"><input id="pw" type="password" placeholder="비밀번호 (6자 이상)">${join?'<input id="pw2" type="password" placeholder="비밀번호 확인">':''}<p id="msg" role="alert"></p><button class="go">${join?'가입하고 시작':'로그인'}</button>${join?'':'<button id="reset">비밀번호를 잊었어요</button>'}<p><small>계정은 이 기기에만 저장돼요.</small></p>`;
+  const q=s=>box.querySelector(s),say=t=>q('#msg').textContent=t;
+  q('.go').onclick=async()=>{const id=q('#uid').value.trim(),pw=q('#pw').value;
+   if(!id||pw.length<6)return say('아이디와 6자 이상의 비밀번호를 입력해 주세요.');
+   if(join){if(pw!==q('#pw2').value)return say('비밀번호가 서로 달라요.');const salt=hex(crypto.getRandomValues(new Uint8Array(16)));
+    if(!set('account',{id,salt,hash:await hash(pw,salt)}))return say('이 브라우저에 저장할 수 없어요.')}
+   else if(id!==user.id||await hash(pw,user.salt)!==user.hash)return say('아이디 또는 비밀번호가 달라요.');
+   set('session',1);enter()};
+  let armed=false;if(!join)q('#reset').onclick=()=>{if(!armed){armed=true;return say('한 번 더 누르면 계정만 지우고 다시 가입해요.')}localStorage.removeItem('account');auth()};
+ }
+ document.getElementById('out').onclick=()=>{localStorage.removeItem('session');lock(true);auth()};
+ lock(true);
+ setTimeout(()=>{if(get('session')&&get('account'))enter();else if(get('onboarded'))auth();else onboard(0)},1400);
+})();
+</script>
+</body></html>
